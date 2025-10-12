@@ -13,8 +13,17 @@ export class MusicPlayerService {
   private onLyricsUpdate?: (index: number) => void
 
   constructor() {
-    this.audio = new Audio()
-    this.setupAudioEvents()
+    // Only initialize audio on client-side
+    if (import.meta.client) {
+      this.initializeAudio()
+    }
+  }
+
+  private initializeAudio(): void {
+    if (import.meta.client && !this.audio) {
+      this.audio = new Audio()
+      this.setupAudioEvents()
+    }
   }
 
   private setupAudioEvents(): void {
@@ -69,6 +78,8 @@ export class MusicPlayerService {
     this.tracks = tracks
     if (tracks.length > 0) {
       this.currentTrackIndex = 0
+      // Ensure audio is initialized before loading track
+      this.initializeAudio()
       this.loadTrack(0)
     }
   }
@@ -87,21 +98,21 @@ export class MusicPlayerService {
 
   // Playback controls
   play(): void {
-    if (this.audio && this.audio.paused) {
+    if (import.meta.client && this.audio && this.audio.paused) {
       this.audio.play()
     }
   }
 
   pause(): void {
-    if (this.audio && !this.audio.paused) {
+    if (import.meta.client && this.audio && !this.audio.paused) {
       this.audio.pause()
     }
   }
 
   togglePlay(): void {
-    if (this.isPlaying) {
+    if (import.meta.client && this.isPlaying) {
       this.pause()
-    } else {
+    } else if (import.meta.client) {
       this.play()
     }
   }
@@ -109,6 +120,7 @@ export class MusicPlayerService {
   nextTrack(): void {
     if (this.tracks.length === 0) return
     this.currentTrackIndex = (this.currentTrackIndex + 1) % this.tracks.length
+    this.initializeAudio()
     this.loadTrack(this.currentTrackIndex)
   }
 
@@ -117,24 +129,27 @@ export class MusicPlayerService {
     this.currentTrackIndex = this.currentTrackIndex > 0 
       ? this.currentTrackIndex - 1 
       : this.tracks.length - 1
+    this.initializeAudio()
     this.loadTrack(this.currentTrackIndex)
   }
 
   selectTrack(index: number): void {
     if (index >= 0 && index < this.tracks.length) {
       this.currentTrackIndex = index
+      this.initializeAudio()
       this.loadTrack(index)
     }
   }
 
   seekTo(percentage: number): void {
-    if (!this.audio || !this.audio.duration) return
-    this.audio.currentTime = (this.audio.duration * percentage) / 100
+    if (import.meta.client && this.audio && this.audio.duration) {
+      this.audio.currentTime = (this.audio.duration * percentage) / 100
+    }
   }
 
   // Track loading
   private async loadTrack(index: number): Promise<void> {
-    if (!this.audio || !this.tracks[index]) return
+    if (!import.meta.client || !this.audio || !this.tracks[index]) return
 
     const track = this.tracks[index]
     this.audio.src = track.source
@@ -152,6 +167,8 @@ export class MusicPlayerService {
 
   // Lyrics handling
   private async loadLyrics(trackSource: string): Promise<void> {
+    if (!import.meta.client) return
+    
     this.lyrics = []
     this.currentLyricIndex = -1
 
@@ -162,7 +179,7 @@ export class MusicPlayerService {
       if (!response.ok) throw new Error('LRC file not found')
       const lrcContent = await response.text()
       this.parseLRC(lrcContent)
-    } catch (error) {
+    } catch {
       console.warn(`Lyrics file not found for: ${lrcPath}`)
     }
   }
@@ -189,7 +206,7 @@ export class MusicPlayerService {
   }
 
   private updateLyrics(): void {
-    if (!this.lyrics.length || !this.audio) return
+    if (!import.meta.client || !this.lyrics.length || !this.audio) return
 
     const newIndex = this.lyrics.findIndex((lyric: Lyric, index: number) => {
       const nextLyric = this.lyrics[index + 1]
@@ -223,7 +240,7 @@ export class MusicPlayerService {
 
   // Cleanup
   destroy(): void {
-    if (this.audio) {
+    if (import.meta.client && this.audio) {
       this.audio.pause()
       this.audio.src = ''
       this.audio = null

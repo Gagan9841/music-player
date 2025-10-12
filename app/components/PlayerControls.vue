@@ -5,33 +5,30 @@
       :class="{ active: isFavorited }"
       @click="$emit('favorite')"
     >
-      <svg class="icon"><use xlink:href="/icons.svg#icon-heart-o"></use></svg>
+      <Icon :name="isFavorited ? 'heroicons:heart-solid' : 'heroicons:heart'" class="icon" />
     </div>
 
     <div class="player-controls__item" @click="$emit('toggle-playlist')">
-      <svg class="icon"><use xlink:href="/icons.svg#icon-playlist"></use></svg>
+      <Icon name="heroicons:queue-list" class="icon" />
     </div>
 
     <div class="player-controls__item" @click="$emit('prev')">
-      <svg class="icon"><use xlink:href="/icons.svg#icon-prev"></use></svg>
+      <Icon name="heroicons:backward" class="icon" />
     </div>
 
     <div class="player-controls__item -xl js-play" @click="$emit('play')">
-      <svg class="icon">
-        <use
-          :xlink:href="
-            isPlaying ? '/icons.svg#icon-pause' : '/icons.svg#icon-play'
-          "
-        ></use>
-      </svg>
+      <Icon 
+        :name="isPlaying ? 'heroicons:pause' : 'heroicons:play'" 
+        class="icon" 
+      />
     </div>
 
     <div class="player-controls__item" @click="$emit('next')">
-      <svg class="icon"><use xlink:href="/icons.svg#icon-next"></use></svg>
+      <Icon name="heroicons:forward" class="icon" />
     </div>
 
     <a :href="trackUrl" target="_blank" class="player-controls__item">
-      <svg class="icon"><use xlink:href="/icons.svg#icon-link"></use></svg>
+      <Icon name="heroicons:link" class="icon" />
     </a>
   </div>
 </template>

@@ -11,7 +11,8 @@
       </p>
     </div>
     <div class="no-lyrics" v-else>
-      <p>Lirik tidak tersedia.</p>
+      <Icon name="heroicons:musical-note" class="no-lyrics-icon" />
+      <p>No lyrics available</p>
     </div>
   </div>
 </template>
@@ -48,51 +49,71 @@ watch(() => props.currentLyricIndex, (newIndex: number) => {
 
 <style scoped>
 .lyrics-container {
-  height: 54px;
+  height: 60px;
   overflow: hidden;
   text-align: center;
-  color: #71829e;
-  margin-top: 20px;
+  margin: 20px 0;
   position: relative;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
 }
 
 .lyrics-container::before,
 .lyrics-container::after {
-  content: "";
+  content: '';
   position: absolute;
   left: 0;
   right: 0;
-  height: 15px;
-  z-index: 1;
+  height: 20px;
+  z-index: 2;
+  pointer-events: none;
 }
 
 .lyrics-container::before {
   top: 0;
-  background: linear-gradient(to bottom, #eef3f7, transparent);
+  background: linear-gradient(to bottom, var(--card-bg), transparent);
 }
 
 .lyrics-container::after {
   bottom: 0;
-  background: linear-gradient(to top, #eef3f7, transparent);
+  background: linear-gradient(to top, var(--card-bg), transparent);
 }
 
 .lyrics-scroll p {
-  font-size: 16px;
-  line-height: 1.5;
-  padding: 2px 0;
-  opacity: 0.5;
+  font-size: 14px;
+  line-height: 1.6;
+  padding: 4px 0;
+  color: var(--text-secondary);
   transition: all 0.5s ease;
+  font-weight: 400;
 }
 
 .lyrics-scroll p.active {
-  font-weight: bold;
-  opacity: 1;
-  color: #532ab9;
-  transform: scale(1.1);
+  color: var(--text-primary);
+  font-weight: 600;
+  transform: scale(1.05);
+  text-shadow: 0 0 10px rgba(102, 126, 234, 0.5);
+}
+
+.no-lyrics {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--text-secondary);
+}
+
+.no-lyrics-icon {
+  width: 24px;
+  height: 24px;
+  margin-bottom: 8px;
+  opacity: 0.5;
 }
 
 .no-lyrics p {
-  line-height: 54px;
-  opacity: 0.6;
+  font-size: 12px;
+  font-style: italic;
 }
 </style>

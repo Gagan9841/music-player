@@ -44,11 +44,6 @@
 
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
-import AlbumCover from '@/components/AlbumCover.vue'
-import PlayerControls from '@/components/PlayerControls.vue'
-import ProgressBar from '@/components/ProgressBar.vue'
-import LyricsDisplay from '@/components/LyricsDisplay.vue'
-import Playlist from '@/components/Playlist.vue'
 import { useMusicPlayer } from '@/composables/useMusicPlayer'
 import { usePlaylist } from '@/composables/usePlaylist'
 import type { Track } from '@/types'

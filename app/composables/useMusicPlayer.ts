@@ -105,7 +105,10 @@ export function useMusicPlayer() {
 
   // Lifecycle
   onMounted(() => {
-    setupEventHandlers()
+    // Only setup event handlers on client-side
+    if (import.meta.client) {
+      setupEventHandlers()
+    }
   })
 
   onUnmounted(() => {
